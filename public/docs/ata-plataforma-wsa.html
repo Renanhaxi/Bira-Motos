@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ata Técnica & Apresentação — Plataforma WSA Veículos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg: #09090B;
+      --card-bg: #121215;
+      --border: #232329;
+      --red: #D91B22;
+      --gold: #D6C3A5;
+      --text: #F5F5F7;
+      --text-muted: #A1A1AA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 40px 24px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Print & Action Bar */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #18181D;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 24px;
+      margin-bottom: 32px;
+    }
+    .btn-pdf {
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+    .btn-pdf:hover { opacity: 0.9; }
+
+    /* Header */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      background: rgba(214, 195, 165, 0.1);
+      border: 1px solid rgba(214, 195, 165, 0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .meta-grid strong { color: #fff; font-family: 'JetBrains Mono', monospace; }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      page-break-inside: avoid;
+    }
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 span.step {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--red);
+      font-size: 14px;
+    }
+
+    p { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+
+    /* Pillars Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .pillar-box {
+      background: #0D0D10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .pillar-box h4 {
+      font-family: 'Outfit', sans-serif;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .pillar-box p { font-size: 12.5px; margin-bottom: 0; }
+
+    /* Visual Showcase Box */
+    .showcase-box {
+      background: #08080A;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .showcase-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.1em;
+    }
+    .showcase-flex {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .showcase-img {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    /* Process Flow */
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .flow-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #0D0D10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .flow-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: var(--red);
+      font-size: 14px;
+      background: rgba(217, 27, 34, 0.12);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    .flow-content h4 {
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .flow-content p { font-size: 12px; margin-bottom: 0; }
+
+    /* Code & Tag */
+    .tag-proto {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #34D399;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .action-bar { display: none; }
+      .section-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        color: #111;
+        box-shadow: none;
+        margin-bottom: 16px;
+        padding: 20px;
+      }
+      h1, h2, h4, .meta-grid strong, .flow-content h4, .pillar-box h4 { color: #000 !important; }
+      p, .meta-grid, .flow-content p, .pillar-box p { color: #444 !important; }
+      .badge { color: #854D0E; background: #FEF9C3; border-color: #FDE047; }
+      .pillar-box, .flow-item, .showcase-box { background: #F9FAFB !important; border-color: #E5E7EB !important; }
+      .tag-proto { color: #065F46; background: #D1FAE5; border-color: #6EE7B7; }
+      .header { border-bottom: 2px solid #000; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Action Bar (Salvar em PDF) -->
+  <div class="action-bar">
+    <div>
+      <h3 style="color:#fff; font-size:16px; font-weight:700;">Ata de Lançamento & Especificação Técnica</h3>
+      <p style="font-size:12px; color:var(--text-muted); margin:0;">Pronta para compartilhar no grupo WhatsApp e documentação da equipe.</p>
+    </div>
+    <button class="btn-pdf" onclick="window.print()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+      Salvar como PDF / Imprimir
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="badge">DOCUMENTO OFICIAL DE HOMOLOGAÇÃO</div>
+    <h1>Plataforma Vitrine, Captação & Proteção de Comissões — WSA Veículos</h1>
+    <p>Ata descritiva de funcionalidades, jornadas operacionais e regras comerciais do sistema digital para a equipe e diretoria da concessionária.</p>
+
+    <div class="meta-grid">
+      <div>Empresa: <strong>WSA Comércio de Veículos Ltda</strong></div>
+      <div>CNPJ: <strong>52.255.211/0001-79</strong></div>
+      <div>Localização: <strong>Tv. Alferes Costa, 486 (Belém/PA)</strong></div>
+      <div>Chancela Oficial: <strong>Membro Homologado ASSOVEPA</strong></div>
+    </div>
+  </header>
+
+  <!-- 1. O que é o projeto -->
+  <section class="section-card">
+    <h2><span class="step">[01]</span> Propósito & Modelo de Negócio da Plataforma</h2>
+    <p>A nova plataforma web da <strong>WSA Veículos</strong> não é um simples site informativo; é um <strong>motor de vendas ativas e antecipação de negócios</strong> projetado para:</p>
+
+    <div class="grid-3">
+      <div class="pillar-box">
+        <h4>1. Vitrine de Alta Conversão</h4>
+        <p>Apresentar os seminovos reais do pátio com iluminação de showroom, simulação de parcelas e selos de laudo cautelar aprovado.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>2. Blindagem de Comissão</h4>
+        <p>Rastrear a autoria de cada cliente que entra pelo site, gerando um protocolo único para garantir a comissão da transação (R$ 1.000).</p>
+      </div>
+      <div class="pillar-box">
+        <h4>3. Captação Ativa</h4>
+        <p>Capturar leads qualificados para troca com até 90% da FIPE, encomenda personalizada (Hunter) e captação de consignados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Mecanismo Anti-Fraude e Proteção de Comissão -->
+  <section class="section-card">
+    <h2><span class="step">[02]</span> Como Funciona a Proteção de Comissões (Zero Vazamento)</h2>
+    <p>Diferente de sites convencionais onde o cliente clica e vai direto para o WhatsApp sem deixar rastro, a plataforma WSA adota uma engenharia estrita de micro-conversão:</p>
+
+    <div class="flow-steps">
+      <div class="flow-item">
+        <div class="flow-num">01</div>
+        <div class="flow-content">
+          <h4>Origem Rastreável (UTMs de Campanhas)</h4>
+          <p>O sistema armazena silenciosamente se o cliente veio do Instagram, Meta Ads, Google ou indicação, sem que o lead se perca.</p>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-num">02</div>
+        <div class="flow-content">
+          <h4>Micro-Modal em 5 Segundos</h4>
+          <p>Ao clicar em "Simular proposta" ou "Tenho interesse", o cliente digita apenas Nome e WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-num">03</div>
+        <div class="flow-content">
+          <h4>Geração Atômica do Protocolo <span class="tag-proto">WSA-XXXX</span></h4>
+          <p>No exato milissegundo antes de abrir o WhatsApp, o banco Supabase grava data, hora, IP mascarado, veículo pretendido e gera um código inviolável (ex.: <strong>WSA-8421</strong>).</p>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-num">04</div>
+        <div class="flow-content">
+          <h4>Mensagem Formatada no WhatsApp Oficial</h4>
+          <p>O WhatsApp da loja (91 98470-6312) abre com o código inserido no texto. O vendedor na loja sabe exatamente qual cliente fechou a compra vinculada à plataforma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Funcionalidades da Vitrine -->
+  <section class="section-card">
+    <h2><span class="step">[03]</span> Funcionalidades para o Cliente (Frontend Showroom)</h2>
+    
+    <div class="grid-2">
+      <div class="pillar-box">
+        <h4>Filtros Táteis Instantâneos</h4>
+        <p>Busca rápida por marca (Honda, Toyota, Chevrolet, Hyundai, BMW, Jeep), faixa de preço e selo Black Friday, com ordenação por menor preço, menor km e ano.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>Galeria Interativa nos Cards</h4>
+        <p>O cliente pode folhear as fotos reais do veículo diretamente na vitrine antes mesmo de clicar na página interna.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>Simulador de Financiamento</h4>
+        <p>Slider interativo de entrada (com botões de 20%, 30% e 50%) e prazos de 24x a 60x que calcula a parcela estimada na hora.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>Ergonomia Mobile-First</h4>
+        <p>Barra inferior estilo aplicativo nativo para navegação com o polegar (Estoque, Troca FIPE, Sob Medida e Consultor).</p>
+      </div>
+    </div>
+
+    <!-- Showcase visual do showroom -->
+    <div class="showcase-box">
+      <div class="showcase-header">Showroom Real & Identidade Visual Incorporada</div>
+      <div class="showcase-flex">
+        <img src="wsa-patio-feed.png" class="showcase-img" alt="Pátio WSA Veículos">
+        <div>
+          <p style="font-size:13px; color:#fff; font-weight:600; margin-bottom:4px;">Iluminação de LED & Identidade Dark Showroom</p>
+          <p style="font-size:12px;">A plataforma reflete a estética real do pátio coberto da loja na Tv. Alferes Costa, 486 (Belém), com acabamento em Carbono Fosco puro (#09090B), detalhes em Vermelho Esportivo WSA (#D91B22) e Champagne Metálico (#D6C3A5).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Landing Pages de Captação Ativa -->
+  <section class="section-card">
+    <h2><span class="step">[04]</span> Módulos de Captação Ativa & Serviços</h2>
+    
+    <div class="grid-3">
+      <div class="pillar-box">
+        <h4>Troca com até 90% FIPE (/fipe-troca)</h4>
+        <p>Página onde o cliente preenche dados do veículo dele (marca, ano, km) para avaliação prévia na troca.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>Car Hunter Sob Medida (/encomenda)</h4>
+        <p>Se o carro não estiver no pátio (Compass, Hilux, Corolla, Civic), o cliente encomenda e a WSA busca no mercado.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>Consignação Segura</h4>
+        <p>Canal para quem quer deixar o carro para venda no showroom com fotos profissionais e suporte jurídico.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Painel do Gestor e Estoquista -->
+  <section class="section-card">
+    <h2><span class="step">[05]</span> Backoffice Administrativo (/admin)</h2>
+    <p>Painel protegido com cookie de alta segurança (HttpOnly) acessível pelo gestor e pela equipe de cadastro de veículos:</p>
+
+    <div class="grid-2">
+      <div class="pillar-box">
+        <h4>Gestão de Pátio com Upload Direto</h4>
+        <p>Upload de fotos direto pelo celular ou desktop para o Supabase Storage, edição de preços de Black Friday e alternância de status (Disponível, Reservado, Vendido).</p>
+      </div>
+      <div class="pillar-box">
+        <h4>Auditoria de Leads & Comissões</h4>
+        <p>Tabela de conciliação com busca por código WSA-XXXX, filtros por status (Pendente, Confirmada, Paga) e liquidação das comissões de R$ 1.000 por venda concluída.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Segurança e Banco de Dados -->
+  <section class="section-card">
+    <h2><span class="step">[06]</span> Blindagem Tecnológica (Zero Chave no Código-Fonte)</h2>
+    <p>A plataforma foi desenvolvida no padrão <strong>Backend-for-Frontend (BFF)</strong>:</p>
+    <ul style="font-size:13px; color:var(--text-muted); margin-left:20px; line-height:1.8;">
+      <li>Todas as chaves de API do Supabase operam estritamente no servidor Node.js — <strong>nenhuma chave aparece no navegador de visitantes</strong> (F12 / Inspecionar).</li>
+      <li>Banco de dados em nuvem PostgreSQL Supabase com regras de segurança ativas (Row Level Security).</li>
+      <li>Gatilho automático no banco que impede alteração indevida ou fraude no código de protocolo e na data de criação do lead.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Conclusão da Equipe -->
+  <section class="section-card" style="border-color: rgba(214, 195, 165, 0.4);">
+    <h2 style="color: var(--gold);"><span class="step">[07]</span> Resumo Operacional para os Vendedores</h2>
+    <p style="color:#fff; font-size:14px; font-weight:600;">Regra de Atendimento no Showroom Físico:</p>
+    <p style="font-size:13px;">Sempre que um cliente entrar em contato com uma mensagem contendo o código <strong style="color:#34D399; font-family:'JetBrains Mono';">WSA-XXXX</strong>, esse código deve ser anotado no fechamento da venda. Esse protocolo comprova que a venda foi antecipada pela plataforma digital e assegura a prestação de contas transparente da comissão de R$ 1.000 acordada.</p>
+  </section>
+
+</div>
+
+</body>
+</html>
